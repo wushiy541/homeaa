@@ -1,0 +1,41 @@
+{{- $zh := eq .wcPage.Language.Lang "zh" -}}
+{{- $profile := .wcPage.Site.GetPage "authors/ShiyuWu" -}}
+{{- $experience := .wcPage.Site.GetPage "deeplearning" -}}
+{{- $art := resources.Get "media/urban-twin.webp" -}}
+<div class="atlas-opening">
+  <div class="atlas-intro">
+    <div class="atlas-affiliation">
+      <span class="atlas-mark" aria-hidden="true"></span>
+      <span>{{ cond $zh "康考迪亚大学 · 博士研究生" "PhD student · Concordia University" }}</span>
+    </div>
+    <h1 class="atlas-name">{{ if $zh }}{{ $profile.Title }}{{ else }}{{ $profile.Params.first_name }} <span>{{ $profile.Params.last_name }}</span>{{ end }}</h1>
+    <p class="atlas-lead">{{ cond $zh "研究城市出行、数字孪生与多智能体协作。" "Researching urban mobility, digital twins, and multi-agent collaboration." }}</p>
+    <div class="atlas-actions">
+      <a class="atlas-primary" href="#section-markdown">{{ cond $zh "查看论文" "Publications" }} <span aria-hidden="true">↓</span></a>
+      <a class="atlas-secondary" href="{{ $experience.RelPermalink }}">{{ cond $zh "经历" "Experience" }} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figure class="atlas-figure">
+    <div class="atlas-flock" aria-hidden="true">
+      <span class="atlas-bird"></span>
+      <span class="atlas-bird"></span>
+      <span class="atlas-bird"></span>
+    </div>
+    <div class="atlas-art" aria-hidden="true">
+      {{ with $art }}
+      {{ $small := .Resize "640x webp q83" }}
+      <img src="{{ .RelPermalink }}" srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ .RelPermalink }} {{ .Width }}w" sizes="(max-width: 700px) 92vw, (max-width: 1440px) 50vw, 650px" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high" alt="">
+      {{ end }}
+      <div class="atlas-film"></div>
+      <div class="atlas-film-slice"></div>
+      <div class="atlas-orbit atlas-orbit-outer"><span></span></div>
+      <div class="atlas-orbit atlas-orbit-inner"></div>
+      <div class="atlas-datum"></div>
+      <div class="atlas-plate"></div>
+    </div>
+    <figcaption><span>{{ cond $zh "城市数字孪生" "Urban digital twin" }}</span><span>{{ cond $zh "概念图" "Concept illustration" }}</span></figcaption>
+  </figure>
+</div>
+{{- with resources.Get "js/atlas-flight.js" | minify | fingerprint -}}
+<script src="{{ .RelPermalink }}" defer></script>
+{{- end -}}

@@ -1,0 +1,15 @@
+{{- $zh := eq .wcPage.Language.Lang "zh" -}}
+{{- $content := .wcBlock.content -}}
+{{- $years := findRE `(?m)^### [0-9]{4}$` $content.text -}}
+<div class="atlas-index">
+  <header class="atlas-index-heading">
+    <h2>{{ $content.title }}</h2>
+    <nav class="atlas-years" aria-label="{{ cond $zh "按年份查阅论文" "Browse publications by year" }}">
+      {{ range $years }}
+        {{ $year := strings.TrimPrefix "### " . }}
+        <a href="#{{ $year }}">{{ $year }}</a>
+      {{ end }}
+    </nav>
+  </header>
+  <div class="atlas-citations">{{ $content.text | .wcPage.RenderString }}</div>
+</div>

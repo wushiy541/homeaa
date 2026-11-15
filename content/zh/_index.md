@@ -4,22 +4,16 @@ date: 2022-10-24
 type: landing
 
 sections:
-  - block: about.biography
-    design:
-      background:
-        image:
-          filename: bg.jpg
-        size: cover
-        position: center
-        text_color_light: true
+  - block: atlas-opening
+  - block: atlas-biography
+    id: section-about-biography
     content:
       title: 关于我
       username: ShiyuWu
-  - block: markdown
+  - block: atlas-papers
+    id: section-markdown
     content:
       title: 论文
-      image:
-        filename: ec.jpg
       text: |
         ### 2026
         1. Shiyu Wu, Xinkai Xu, Chun Wang, Di Wu, Haibin Zhu, [Towards Large Language Model-Enabled Cognitive Digital Twins for Urban Mobility Systems](https://doi.org/10.1109/CSCWD68734.2026.11582620)[C]. *2026 29th International Conference on Computer Supported Cooperative Work in Design (CSCWD)*, 2026: 4357-4362.

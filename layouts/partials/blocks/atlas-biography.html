@@ -1,0 +1,42 @@
+{{- $zh := eq .wcPage.Language.Lang "zh" -}}
+{{- $profile := .wcPage.Site.GetPage (printf "authors/%s" .wcBlock.content.username) -}}
+<div class="atlas-about">
+  <div class="atlas-profile" id="profile">
+    {{ with $profile.Resources.GetMatch "avatar.jpg" }}
+      {{ $avatar := .Fill "320x320 Center webp" }}
+      <img class="atlas-avatar" src="{{ $avatar.RelPermalink }}" width="{{ $avatar.Width }}" height="{{ $avatar.Height }}" loading="lazy" alt="{{ $profile.Title }}">
+    {{ end }}
+    {{ range $profile.Params.organizations }}
+      <p><a href="{{ .url }}">{{ .name }}</a></p>
+    {{ end }}
+    <ul class="atlas-contact" aria-label="{{ cond $zh "联系方式" "Contact links" }}">
+      {{ range $profile.Params.social }}
+        {{ if eq .icon "envelope" }}
+          <li><a href="{{ .link }}">{{ cond $zh "邮箱" "Email" }}</a></li>
+        {{ else if in (slice "github" "orcid") .icon }}
+          <li><a href="{{ .link }}">{{ cond (eq .icon "github") "GitHub" "ORCID" }}</a></li>
+        {{ end }}
+      {{ end }}
+    </ul>
+  </div>
+  <div class="atlas-biography">
+    <h2>{{ .wcBlock.content.title }}</h2>
+    <div class="atlas-bio-text">{{ $profile.Content }}</div>
+    <div class="atlas-biography-details">
+      <div>
+        <h3>{{ cond $zh "研究方向" "Research interests" }}</h3>
+        <ul>
+          {{ range $profile.Params.interests }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </div>
+      <div>
+        <h3>{{ cond $zh "教育经历" "Education" }}</h3>
+        <ul class="atlas-education">
+          {{ range $profile.Params.education.courses }}
+            <li><strong>{{ .course }}</strong><br>{{ .institution }}<br><span>{{ .year }}</span></li>
+          {{ end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
